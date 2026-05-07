@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FacebookPoster</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ FacebookPoster</h1>
+      <p class="subtitle">Group Auto Poster — Side Panel</p>
+    </header>
+
+    <!-- ABAS -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="grupos">Grupos</button>
+      <button class="tab-btn" data-tab="post">Post</button>
+      <button class="tab-btn" data-tab="config">Config</button>
+      <button class="tab-btn" data-tab="log">Log</button>
+    </div>
+
+    <!-- ABA GRUPOS -->
+    <div class="tab-content active" id="tab-grupos">
+      <div class="section">
+        <label>Adicionar grupo (cole a URL):</label>
+        <div class="input-row">
+          <input type="text" id="group-url" placeholder="https://www.facebook.com/groups/nome-do-grupo">
+          <button id="btn-add-group" class="btn-small">+</button>
+        </div>
+        <button id="btn-fetch-groups" class="btn-secondary">🔄 Buscar meus grupos automaticamente</button>
+      </div>
+
+      <div class="section">
+        <div class="group-header">
+          <label>Meus Grupos (<span id="group-count">0 de 0 grupos selecionados</span>):</label>
+          <div>
+            <button id="btn-select-all" class="btn-tiny">Todos</button>
+            <button id="btn-select-none" class="btn-tiny">Nenhum</button>
+          </div>
+        </div>
+        <div id="group-list" class="group-list"></div>
+      </div>
+
+      <div class="section">
+        <label>Presets:</label>
+        <div class="input-row">
+          <input type="text" id="preset-name" placeholder="Nome do preset (ex: Fortnite)">
+          <button id="btn-save-preset" class="btn-small">💾</button>
+        </div>
+        <div id="preset-list" class="preset-list"></div>
+      </div>
+    </div>
+
+    <!-- ABA POST -->
+    <div class="tab-content" id="tab-post">
+      <div class="section">
+        <label>Texto do post:</label>
+        <textarea id="post-text" rows="10" placeholder="Escreva seu anúncio aqui..."></textarea>
+        <span class="char-count" id="char-count">0 caracteres</span>
+      </div>
+
+      <div class="section">
+        <label>Mídia (imagens e vídeos):</label>
+        <div class="media-upload-area">
+          <input type="file" id="media-input" accept="image/*,video/*" multiple style="display:none;">
+          <button id="btn-add-media" class="btn-secondary">📎 Adicionar imagens / vídeos</button>
+          <small class="hint">Selecione vários arquivos ou clique várias vezes.</small>
+        </div>
+        <div id="media-preview" class="media-preview"></div>
+        <button id="btn-clear-media" class="btn-tiny btn-danger" style="display:none;">🗑 Remover toda mídia</button>
+      </div>
+
+      <div class="section">
+        <label>Variações de texto (anti-ban):</label>
+        <div class="toggle-row">
+          <input type="checkbox" id="use-spintax">
+          <span>Usar Spintax {opção1|opção2}</span>
+        </div>
+        <small class="hint">Exemplo: {Vendo|À venda|Disponível} conta FN → texto diferente por grupo.</small>
+      </div>
+
+      <div class="section">
+        <label>Templates salvos:</label>
+        <div class="input-row">
+          <input type="text" id="template-name" placeholder="Nome do template">
+          <button id="btn-save-template" class="btn-small">💾</button>
+        </div>
+        <div id="template-list" class="template-list"></div>
+      </div>
+    </div>
+
+    <!-- ABA CONFIG -->
+    <div class="tab-content" id="tab-config">
+      <div class="section">
+        <label>Delay entre posts (segundos):</label>
+        <input type="number" id="delay-seconds" value="60" min="30" max="300">
+        <small class="hint">Mínimo 30s. Recomendado: 60-120s.</small>
+      </div>
+
+      <div class="section">
+        <label>Máximo de posts por sessão:</label>
+        <input type="number" id="max-posts" value="50" min="1" max="100">
+      </div>
+
+      <div class="section">
+        <div class="toggle-row">
+          <input type="checkbox" id="random-delay" checked>
+          <span>Variação aleatória no delay (±15s)</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="toggle-row">
+          <input type="checkbox" id="skip-on-error" checked>
+          <span>Pular grupo em caso de erro</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <button id="btn-save-config" class="btn-secondary">💾 Salvar Configurações</button>
+      </div>
+    </div>
+
+    <!-- ABA LOG -->
+    <div class="tab-content" id="tab-log">
+      <div class="section">
+        <div class="log-header">
+          <label>Histórico:</label>
+          <button id="btn-clear-log" class="btn-tiny btn-danger">Limpar</button>
+        </div>
+        <pre id="log-area" class="log-area"></pre>
+      </div>
+    </div>
+
+    <!-- BARRA DE AÇÃO (fixa no fundo) -->
+    <div class="action-bar">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <span id="progress-text" class="progress-text">0/0</span>
+      <div id="status" class="status"></div>
+      <div class="action-buttons">
+        <button id="btn-start" class="btn-primary">🚀 Iniciar Postagem</button>
+        <button id="btn-stop" class="btn-danger" disabled>⏹ Parar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
